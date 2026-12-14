@@ -1,0 +1,104 @@
+# Changelog
+
+All notable changes to Guard SecurityX are documented in this file.
+
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.5.1-HOTFIX] - 2026-12-13
+
+### Fixed
+- Startup crash on modern Paper/Purpur: removed `YamlConfiguration.loadConfiguration(InputStream)` usage in the Spigot config auto-update; defaults now come from `getConfig().getDefaults()`, available from 1.8.x to latest.
+- Config auto-update still adds missing keys only, preserves existing values, lists and custom keys, and creates a numbered backup before saving.
+
+## [1.5.0] - 2026-12-12
+
+### Added
+- Professional colored console startup banner shared by Spigot/Paper, Velocity and BungeeCord/Waterfall.
+- Banner design with `GENERAL`, `SECURITY ENGINE`, `SYSTEM CONFIGURATION` and `INTEGRATION` sections.
+- Legacy `§x` color codes translated to ANSI for console logs.
+- `startup.banner`, `startup.colors` and `startup.verbose` config options.
+- Sanitized startup diagnostics: version, platform, Java, license state, fail-open mode, checks, cache, bypass, whitelist counts, storage, language, kick lines, update status and docs URL.
+- `StartupBannerTest` covering exact design, color conversion, warnings, compact mode and config flags.
+
+### Changed
+- Command replies no longer include a hardcoded `[SecurityX]` prefix on Spigot, BungeeCord or Velocity.
+- `messages.prefix` is preserved for compatibility but is not injected into kick screens or command replies.
+- Spigot startup reports platform as `Paper` while keeping full server version in the banner.
+
+### Fixed
+- Startup output never prints license keys, API keys, tokens, database credentials, hosts or IP addresses.
+
+## [1.4.0] - 2026-12-12
+
+### Added
+- New kick screen with a shared SecurityX Guard layout.
+- Same kick design available in all bundled languages: `en`, `es`, `fr`, `jp`, `zh`, `pt`, `de`, `ro`.
+- Safe migration for previously generated, uncustomized bundled kick templates.
+- `auto-update-config` to add newly introduced config keys without overwriting existing values.
+- Numbered `config.yml.backup` files before any automatic config rewrite.
+- Tests for kick layout, blank lines, custom overrides, legacy kick formats, config merge and opt-out behavior.
+
+### Changed
+- `kick-lines` remain the preferred format; one in-game line per YAML list item.
+- Existing custom `kick-lines`, `kick`, `messages.kick`, `messages.kick-lines` and `messages.prefix` values are preserved.
+- `messages.prefix` is not added to kick screens.
+- Config auto-update uses recursive missing-only merge on Spigot, BungeeCord and Velocity.
+
+### Fixed
+- Config updates no longer discard existing server customizations.
+- Previously generated old kick templates upgrade only when content matches the old bundled default exactly.
+
+## [1.3.0] - 2026-12-09
+
+### Added
+- Public releases-only mirror support for update checks and downloads.
+- Private source repo remains private; public mirror contains tags, JARs, notes and documentation only.
+- Release workflow publishes private release and mirrors assets to `securityxguard-plugin-releases`.
+- Same-version releases replace assets instead of failing on duplicates.
+- Anonymous version checking against the public mirror; no token required on customer servers.
+- Optional token-based override for private-repo forks.
+
+### Changed
+- `GuardManager.UPDATE_REPO` and `VersionChecker.DEFAULT_REPO` point to the public releases-only mirror.
+- Checker uses `releases/latest`, `tag_name`, `html_url`, `browser_download_url`, `body`, version comparison and GitHub API headers.
+- Guard web `/v1/download` uses the public mirror and version-agnostic platform asset matching.
+- No `GUARD_VERSION_TOKEN`, `GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_GUARD_TOKEN` or `MIRROR_GITHUB_TOKEN` is embedded in source, config or JARs.
+
+## [1.2.0] - 2026-12-09
+
+### Added
+- Preferred `kick-lines` list format for easy per-line editing.
+- Blank lines in kick screens preserved with `- ""` list items.
+- Multi-language custom files supported through `messages/<code>.yml`.
+- English fallback for missing keys in custom language files.
+
+### Changed
+- Kick messages emitted as YAML lists instead of a single long scalar.
+- Legacy kick formats remain supported: `kick`, scalar `\n`, quoted scalars, lists, `kick: |`, `kick: |-`, `kick: >`, `kick: >-`.
+
+## [1.1.0] - 2026-12-09
+
+### Added
+- Multi-language message files for bundled languages.
+- Language aliases including `ja`, `pt-br`, `br`, `pt-pt`, `zh-cn`, `en-us`, `es-es`, `fr-fr`, `de-de` and `ro-ro`.
+- Built-in automatic version detection with update URL logging and status output.
+- `messages/` templates exported on startup if missing and never overwritten.
+
+### Changed
+- Player-facing messages localized through `GuardMessages`.
+- Command and startup messages fall back to English, then to the key name.
+
+## [1.0.0] - 2026-12-06
+
+### Added
+- Initial Guard SecurityX plugin.
+- License-key-only activation and heartbeat.
+- Join-time IP checks for VPN, proxy, Tor and abuse categories.
+- Community blocklist opt-in.
+- Exact IP whitelist and username bypass (`whitelistBypass`).
+- Permission bypass (`securityx.bypass`).
+- Minimal admin commands: `/securityx status` and `/securityx reload`.
+- Spigot/Paper, Velocity and BungeeCord modules.
+- `failOpen` behavior for Guard API outages.
+- Legacy `&`-color Minecraft messages.
