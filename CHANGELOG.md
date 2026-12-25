@@ -5,6 +5,12 @@ All notable changes to Guard SecurityX are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-25
+
+- **RSA-signed licenses (GXLIC1).** The plugin now accepts RSA-signed license tokens issued by the Guard dashboard (`GXLIC1...`) and verifies them locally (signature/expiry/format) with an embedded public key. Legacy `GX-XXXX-XXXX-XXXX` keys remain accepted for compatibility.
+- **Dashboard-only license delivery.** Approval emails no longer include the license secret; after staff approval the customer signs in to the Guard dashboard to copy the signed license token and download the plugin.
+- **Clearer activation errors.** Invalid/missing credentials now point to the dashboard signed-token flow (and still mention legacy GX format).
+
 ## [1.5.1-HOTFIX] - 2026-12-13
 
 ### Fixed
