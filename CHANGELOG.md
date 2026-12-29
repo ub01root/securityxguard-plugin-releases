@@ -5,6 +5,17 @@ All notable changes to Guard SecurityX are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.2] - 2026-12-28
+
+### Added
+- **Automatic embedded RSA license (no license key needed).** Plugin JARs downloaded from the authenticated Guard dashboard now include a per-customer, RSA-signed `GXLIC1...` token at `/license.gxlic`. On startup the plugin reads that artifact, verifies the signature locally with its embedded RSA public key and validates it against Guard on activate/heartbeat. With the default empty `config.yml`, the downloaded JAR activates automatically like the main SecurityX plugin.
+- Manual `config.yml` license keys, `GXLIC1...` tokens, environment injection and legacy `GX-XXXX-XXXX-XXXX` keys remain supported as optional overrides/fallbacks for public-mirror JARs, with precedence config > JVM property > env > embedded artifact.
+- Tests for embedded-artifact resolution, RSA token verification/tamper/fingerprint checks and dashboard JAR injection.
+
+### Changed
+- `config.yml` comments now explain that the dashboard-downloaded JAR already carries the signed RSA license and that `license` can stay empty.
+- Missing/invalid license errors now direct users to download a fresh JAR from the authenticated Guard dashboard first, while still documenting the manual/env fallback.
+
 ## [1.6.1] - 2026-12-28
 
 ### Added
