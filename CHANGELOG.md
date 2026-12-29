@@ -5,6 +5,16 @@ All notable changes to Guard SecurityX are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-28
+
+### Added
+- **Injected license support.** The license token can now be supplied through the `SECURITYX_GUARD_LICENSE` environment variable (or `GUARD_LICENSE` fallback, or JVM property `-Dsecurityx.guard.license=...`). This lets hosting panels, containers and startup scripts inject the signed RSA `GXLIC1...` token while `config.yml` keeps `license: ""`. A real license in `config.yml` still takes precedence; injected tokens are verified locally with RSA and validated against Guard exactly like configured ones.
+
+### Fixed
+- The new example `config.yml` no longer ships `GXLIC1.PASTE_YOUR_SIGNED_TOKEN_FROM_DASHBOARD` as a fake license value; it defaults to `license: ""` with instructions for both the dashboard copy flow and environment injection.
+- Invalid-license startup errors now explain whether the config is empty, still contains the example placeholder, or has an invalid format, and never print the submitted credential. Error messages also mention the environment-variable injection option.
+- Old configs that still contain the placeholder automatically use the injected license when present instead of failing with the placeholder as the key.
+
 ## [1.6.0] - 2026-12-25
 
 - **RSA-signed licenses (GXLIC1).** The plugin now accepts RSA-signed license tokens issued by the Guard dashboard (`GXLIC1...`) and verifies them locally (signature/expiry/format) with an embedded public key. Legacy `GX-XXXX-XXXX-XXXX` keys remain accepted for compatibility.
