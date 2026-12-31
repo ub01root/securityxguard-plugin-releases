@@ -5,6 +5,19 @@ All notable changes to Guard SecurityX are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.4] - 2026-12-31
+
+### Added
+- **SQLite whitelist (`whitelist.db`) managed by commands.** Player names and IPv4/IPv6 addresses or CIDR ranges (for example `203.0.113.0/24`) now live in a local SQLite database and are managed with `/securityx whitelist [player|ip] [list|add|remove] [value]`. Works on Spigot/Paper, Velocity and BungeeCord and requires `securityx.admin`.
+- **One-time legacy migration.** Existing `whitelistBypass.list` and `whitelistIps` values from `config.yml` are imported automatically on first start, invalid IP entries are logged and skipped, and the import never repeats even after entries are deleted.
+- **Informative IP geolocation.** `/securityx lookup <ip>` shows country, region/city, ISP/organization, ASN and whitelist status. Blocked joins also log the geolocation asynchronously. Geolocation is informational only: it never blocks joins and there is no country blocking.
+- Cross-platform whitelist and lookup commands on Spigot/Paper, Velocity and BungeeCord, including unit tests for IP/CIDR rules, SQLite CRUD/migration, command output and legacy config parsing.
+
+### Changed
+- `config.yml` section 03 no longer contains `whitelistBypass.mode`, `whitelistBypass.list` or `whitelistIps`. Existing `config.yml` files keep their values for migration; new installs start with the SQLite + command workflow.
+- `whitelistBypass.enabled` now controls permission and whitelisted-player bypass; SQLite IP/CIDR whitelist entries always bypass.
+- Bundled `sqlite-jdbc` 3.36.0.3 in the plugin JARs for Java 8 compatibility; shaded Spigot/Bungee jars now drop dependency signature metadata like Velocity.
+
 ## [1.6.3] - 2026-12-31
 
 ### Changed
