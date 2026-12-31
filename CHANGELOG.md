@@ -5,6 +5,14 @@ All notable changes to Guard SecurityX are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.3] - 2026-12-31
+
+### Changed
+- **Redesigned default `config.yml`.** Keys are grouped into 6 numbered task sections (license, what gets blocked, trusted players, language/messages, outage safety, maintenance) with plain-language comments, defaults and recommendations. Existing keys, defaults and auto-update behaviour are unchanged.
+- **Clearer `messages/<lang>.yml` templates.** Exported templates now include a header and per-key comments so server owners can edit kicks and replies without reading source documentation.
+- **Documentation reorganized around tasks.** The Guard configuration guide now explains each section in plain language, adds step-by-step recipes (categories, bypass, language, fail-open, updates) and keeps YAML to small optional examples. Outdated “copy the license from the dashboard” wording was replaced with the automatic embedded RSA flow.
+- Updated the plugin README and configuration comments to match the dashboard-downloaded JAR licence flow.
+
 ## [1.6.2] - 2026-12-28
 
 ### Added
